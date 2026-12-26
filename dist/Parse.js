@@ -4,6 +4,7 @@ exports.parse = parse;
 const encoding_1 = require("./encoding");
 const Mailto_1 = require("./Mailto");
 function parse(uriString) {
+    uriString = uriString.replace(/[\t\n\v\f\r]/g, encoding_1.pctEncChar);
     let result = {
         path: '',
         fragment: undefined,

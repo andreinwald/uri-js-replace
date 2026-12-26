@@ -21,6 +21,9 @@ export interface URIComponents {
     headers?: {
         [name: string]: string;
     } | undefined;
+    nid?: string | undefined;
+    nss?: string | undefined;
+    uuid?: string | undefined;
 }
 export interface URIOptions {
     scheme?: string | undefined;

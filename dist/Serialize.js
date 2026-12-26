@@ -3,8 +3,19 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.serialize = serialize;
 const Mailto_1 = require("./Mailto");
 function serialize(components) {
+    var _a;
     if (components.scheme !== undefined && components.scheme.toLowerCase() === "mailto") {
         components = (0, Mailto_1.serializeMailto)(components);
+    }
+    if (components.scheme !== undefined && components.scheme.toLowerCase() === "urn" && components.nid && (components.nss || components.uuid)) {
+        components = { ...components, path: components.nid + ":" + ((_a = components.uuid) !== null && _a !== void 0 ? _a : components.nss) };
+    }
+    if (components.scheme !== undefined && (components.scheme.toLowerCase() === "ws" || components.scheme.toLowerCase() === "wss")) {
+        const scheme = components.scheme.toLowerCase();
+        components = { ...components, fragment: undefined };
+        if ((scheme === "ws" && Number(components.port) === 80) || (scheme === "wss" && Number(components.port) === 443) || components.port === "") {
+            components.port = undefined;
+        }
     }
     let buildResult = buildStartUrl(components);
     let urlBuilder;

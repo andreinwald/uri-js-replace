@@ -9,8 +9,9 @@ export function serialize(components: URIComponents): string {
         components = {...components, path: components.nid + ":" + (components.uuid ?? components.nss)};
     }
     if (components.scheme !== undefined && (components.scheme.toLowerCase() === "ws" || components.scheme.toLowerCase() === "wss")) {
+        const scheme = components.scheme.toLowerCase();
         components = {...components, fragment: undefined};
-        if ((components.scheme.toLowerCase() === "ws" && Number(components.port) === 80) || (components.scheme.toLowerCase() === "wss" && Number(components.port) === 443) || components.port === "") {
+        if ((scheme === "ws" && Number(components.port) === 80) || (scheme === "wss" && Number(components.port) === 443) || components.port === "") {
             components.port = undefined;
         }
     }

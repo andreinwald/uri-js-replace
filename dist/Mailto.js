@@ -6,7 +6,7 @@ const url_1 = require("url");
 const encoding_1 = require("./encoding");
 const PCT_ENCODED = /%[0-9A-Fa-f]{2}/g;
 const MAILTO_UNRESERVED = /^[A-Za-z0-9\-._~\xA0-\u200D\u2010-\u2029\u202F-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]$/u;
-const NOT_LOCAL_PART = /[^A-Za-z0-9!#$%&'*+/=?^_`{|}~."\\ \t(),:;<>@[\]-]/gu;
+const NOT_LOCAL_PART = /[^A-Za-z0-9!$%'*+\-^_`{|}~.,()<>]/gu;
 const NOT_HF = /[^A-Za-z0-9\-._~\xA0-\u200D\u2010-\u2029\u202F-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF!$'()*+,;:@]/gu;
 const NOT_DOMAIN = /[^A-Za-z0-9\-._~!$'()*+,;:/]/gu;
 function parseMailto(components) {
