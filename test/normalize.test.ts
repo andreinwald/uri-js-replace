@@ -33,3 +33,11 @@ test("URI Normalizing", function () {
             .toStrictEqual(OldURI.normalize(uriString));
     }
 });
+
+test("WS Normalize", function () {
+    expect(URI.normalize("ws://example.com:80/foo#hash")).toBe("ws://example.com/foo");
+});
+
+test("WSS Normalize", function () {
+    expect(URI.normalize("wss://example.com:443/foo#hash")).toBe("wss://example.com/foo");
+});

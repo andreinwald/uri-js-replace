@@ -53,6 +53,9 @@ export interface URIComponents {
     subject?: string | undefined;
     body?: string | undefined;
     headers?: {[name: string]: string} | undefined;
+    nid?: string | undefined;
+    nss?: string | undefined;
+    uuid?: string | undefined;
 }
 
 export interface URIOptions {

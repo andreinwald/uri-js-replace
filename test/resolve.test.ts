@@ -59,4 +59,21 @@ test("URI Resolving", function () {
     expect(URI.resolve('', '/abc'), 'resolve with empty base').toStrictEqual(
         OldURI.resolve('', '/abc'),
     );
+
+    strictEqual(URI.resolve(base, 'g:h'), 'g:h', 'g:h')
+    strictEqual(URI.resolve(base, 'g.'), 'uri://a/b/c/g.', 'g.')
+    strictEqual(URI.resolve(base, '.g'), 'uri://a/b/c/.g', '.g')
+    strictEqual(URI.resolve(base, 'g..'), 'uri://a/b/c/g..', 'g..')
+    strictEqual(URI.resolve(base, '..g'), 'uri://a/b/c/..g', '..g')
+    strictEqual(URI.resolve(base, 'uri:g'), 'uri:g', 'uri:g')
+    strictEqual(URI.resolve(base, 'uri:g', {tolerant: true}), 'uri://a/b/c/g', 'uri:g')
+    strictEqual(URI.resolve('//www.g.com/', '/adf\ngf'), '//www.g.com/adf%0Agf', '/adf\\ngf')
+    strictEqual(URI.resolve('//www.g.com/error\n/bleh/bleh', '..'), '//www.g.com/error%0A/', '//www.g.com/error\\n/bleh/bleh')
+});
+
+test("URN Resolving", function () {
+    strictEqual(URI.resolve("", "urn:some:ip:prop"), "urn:some:ip:prop", "empty base");
+    strictEqual(URI.resolve("#", "urn:some:ip:prop"), "urn:some:ip:prop", "fragment base");
+    strictEqual(URI.resolve("urn:some:ip:prop", "urn:some:ip:prop"), "urn:some:ip:prop", "same URN");
+    strictEqual(URI.resolve("urn:some:other:prop", "urn:some:ip:prop"), "urn:some:ip:prop", "other URN");
 });

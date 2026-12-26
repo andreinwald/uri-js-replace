@@ -4,8 +4,8 @@ import {pctEncChar, unescapeComponent} from "./encoding";
 
 const PCT_ENCODED = /%[0-9A-Fa-f]{2}/g;
 const MAILTO_UNRESERVED = /^[A-Za-z0-9\-._~\xA0-\u200D\u2010-\u2029\u202F-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]$/u;
-// RFC 5322 atext, dot, quote, and quoted-string characters.
-const NOT_LOCAL_PART = /[^A-Za-z0-9!#$%&'*+/=?^_`{|}~."\\ \t(),:;<>@[\]-]/gu;
+// RFC 5322 atext except RFC 6068 @ : / ? # [ ] & ; =, plus dot and quoted-string marks that URIs allow.
+const NOT_LOCAL_PART = /[^A-Za-z0-9!$%'*+\-^_`{|}~.,()<>]/gu;
 const NOT_HF = /[^A-Za-z0-9\-._~\xA0-\u200D\u2010-\u2029\u202F-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF!$'()*+,;:@]/gu;
 const NOT_DOMAIN = /[^A-Za-z0-9\-._~!$'()*+,;:/]/gu;
 

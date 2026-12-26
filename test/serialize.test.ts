@@ -94,3 +94,24 @@ test("absolute paths keep their leading slash", function () {
             .toStrictEqual(OldURI.serialize(components));
     }
 });
+
+test("URN Serialization", function () {
+    expect(URI.serialize({
+        scheme: "urn",
+        nid: "foo",
+        nss: "a123,456",
+    })).toBe("urn:foo:a123,456");
+});
+
+test("UUID Serialization", function () {
+    expect(URI.serialize({
+        scheme: "urn",
+        nid: "uuid",
+        uuid: "f81d4fae-7dec-11d0-a765-00a0c91e6bf6",
+    })).toBe("urn:uuid:f81d4fae-7dec-11d0-a765-00a0c91e6bf6");
+    expect(URI.serialize({
+        scheme: "urn",
+        nid: "uuid",
+        uuid: "notauuid-7dec-11d0-a765-00a0c91e6bf6",
+    })).toBe("urn:uuid:notauuid-7dec-11d0-a765-00a0c91e6bf6");
+});

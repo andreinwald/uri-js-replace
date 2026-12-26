@@ -1,9 +1,10 @@
 import {URIComponents} from "./index";
 import {URLSearchParams} from "url";
-import {normalizeComponentEncoding} from "./encoding";
+import {normalizeComponentEncoding, pctEncChar} from "./encoding";
 import {parseMailto} from "./Mailto";
 
 export function parse(uriString: string): URIComponents {
+    uriString = uriString.replace(/[\t\n\v\f\r]/g, pctEncChar);
     let result: URIComponents = {
         path: '',
         fragment: undefined,

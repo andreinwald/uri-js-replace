@@ -11,6 +11,32 @@ test("escapeComponent and unescapeComponent match uri-js", function () {
     }
 });
 
+test("Escape Component", function () {
+    for (let d = 0; d <= 129; ++d) {
+        const chr = String.fromCharCode(d);
+        if (!chr.match(/[$&+,;=]/)) {
+            expect(URI.escapeComponent(chr), chr).toBe(encodeURIComponent(chr));
+        } else {
+            expect(URI.escapeComponent(chr), chr).toBe(chr);
+        }
+    }
+    expect(URI.escapeComponent("\u00c0")).toBe(encodeURIComponent("\u00c0"));
+    expect(URI.escapeComponent("\u07ff")).toBe(encodeURIComponent("\u07ff"));
+    expect(URI.escapeComponent("\u0800")).toBe(encodeURIComponent("\u0800"));
+    expect(URI.escapeComponent("\u30a2")).toBe(encodeURIComponent("\u30a2"));
+});
+
+test("Unescape Component", function () {
+    for (let d = 0; d <= 129; ++d) {
+        const chr = String.fromCharCode(d);
+        expect(URI.unescapeComponent(encodeURIComponent(chr)), chr).toBe(chr);
+    }
+    expect(URI.unescapeComponent(encodeURIComponent("\u00c0"))).toBe("\u00c0");
+    expect(URI.unescapeComponent(encodeURIComponent("\u07ff"))).toBe("\u07ff");
+    expect(URI.unescapeComponent(encodeURIComponent("\u0800"))).toBe("\u0800");
+    expect(URI.unescapeComponent(encodeURIComponent("\u30a2"))).toBe("\u30a2");
+});
+
 test("escapeComponent encodes non-BMP characters as UTF-8", function () {
     expect(URI.escapeComponent("😀")).toBe("%F0%9F%98%80");
     expect(URI.unescapeComponent(URI.escapeComponent("😀"))).toBe("😀");

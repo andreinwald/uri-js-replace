@@ -5,6 +5,15 @@ export function serialize(components: URIComponents): string {
     if (components.scheme !== undefined && components.scheme.toLowerCase() === "mailto") {
         components = serializeMailto(components);
     }
+    if (components.scheme !== undefined && components.scheme.toLowerCase() === "urn" && components.nid && (components.nss || components.uuid)) {
+        components = {...components, path: components.nid + ":" + (components.uuid ?? components.nss)};
+    }
+    if (components.scheme !== undefined && (components.scheme.toLowerCase() === "ws" || components.scheme.toLowerCase() === "wss")) {
+        components = {...components, fragment: undefined};
+        if ((components.scheme.toLowerCase() === "ws" && Number(components.port) === 80) || (components.scheme.toLowerCase() === "wss" && Number(components.port) === 443) || components.port === "") {
+            components.port = undefined;
+        }
+    }
     let buildResult = buildStartUrl(components);
     let urlBuilder;
     try {
