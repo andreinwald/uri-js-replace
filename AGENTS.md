@@ -1,0 +1,1 @@
+- don't edit files in dist/ folder and dont run "build"

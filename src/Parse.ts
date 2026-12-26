@@ -1,5 +1,7 @@
 import {URIComponents} from "./index";
 import {URLSearchParams} from "url";
+import {normalizeComponentEncoding} from "./encoding";
+import {parseMailto} from "./Mailto";
 
 export function parse(uriString: string): URIComponents {
     let result: URIComponents = {
@@ -81,6 +83,24 @@ export function parse(uriString: string): URIComponents {
         result.reference = "absolute";
     } else {
         result.reference = "uri";
+    }
+    if (result.userinfo !== undefined) {
+        result.userinfo = normalizeComponentEncoding(result.userinfo);
+    }
+    if (result.host !== undefined) {
+        result.host = normalizeComponentEncoding(result.host);
+    }
+    if (result.path !== undefined) {
+        result.path = normalizeComponentEncoding(result.path);
+    }
+    if (result.query !== undefined) {
+        result.query = normalizeComponentEncoding(result.query);
+    }
+    if (result.fragment !== undefined) {
+        result.fragment = normalizeComponentEncoding(result.fragment);
+    }
+    if (result.scheme === "mailto") {
+        parseMailto(result);
     }
     return result;
 }

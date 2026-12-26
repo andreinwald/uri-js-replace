@@ -1,6 +1,10 @@
 import {URIComponents} from "./index";
+import {serializeMailto} from "./Mailto";
 
 export function serialize(components: URIComponents): string {
+    if (components.scheme !== undefined && components.scheme.toLowerCase() === "mailto") {
+        components = serializeMailto(components);
+    }
     let buildResult = buildStartUrl(components);
     let urlBuilder;
     try {
@@ -39,11 +43,13 @@ export function serialize(components: URIComponents): string {
     if (components.query) {
         urlBuilder.search = components.query;
     }
-    if (components.fragment) {
-        urlBuilder.hash = components.fragment;
+    if (components.fragment !== undefined) {
+        urlBuilder.hash = components.fragment === "" ? "#" : components.fragment;
     }
     let result = urlBuilder.toString();
-    if (!components.path && result.endsWith('/')) {
+    const scheme = components.scheme !== undefined ? components.scheme.toLowerCase() : undefined;
+    const httpLike = scheme === "http" || scheme === "https";
+    if (!httpLike && !components.path && result.endsWith('/')) {
         result = result.slice(0, -1);
     }
     if (buildResult.temporarySchemeAndHostUsed) {

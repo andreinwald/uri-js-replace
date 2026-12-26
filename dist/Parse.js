@@ -1,6 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parse = parse;
+const encoding_1 = require("./encoding");
+const Mailto_1 = require("./Mailto");
 function parse(uriString) {
     let result = {
         path: '',
@@ -72,6 +74,24 @@ function parse(uriString) {
     }
     else {
         result.reference = "uri";
+    }
+    if (result.userinfo !== undefined) {
+        result.userinfo = (0, encoding_1.normalizeComponentEncoding)(result.userinfo);
+    }
+    if (result.host !== undefined) {
+        result.host = (0, encoding_1.normalizeComponentEncoding)(result.host);
+    }
+    if (result.path !== undefined) {
+        result.path = (0, encoding_1.normalizeComponentEncoding)(result.path);
+    }
+    if (result.query !== undefined) {
+        result.query = (0, encoding_1.normalizeComponentEncoding)(result.query);
+    }
+    if (result.fragment !== undefined) {
+        result.fragment = (0, encoding_1.normalizeComponentEncoding)(result.fragment);
+    }
+    if (result.scheme === "mailto") {
+        (0, Mailto_1.parseMailto)(result);
     }
     return result;
 }

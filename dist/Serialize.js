@@ -1,7 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.serialize = serialize;
+const Mailto_1 = require("./Mailto");
 function serialize(components) {
+    if (components.scheme !== undefined && components.scheme.toLowerCase() === "mailto") {
+        components = (0, Mailto_1.serializeMailto)(components);
+    }
     let buildResult = buildStartUrl(components);
     let urlBuilder;
     try {
@@ -43,11 +47,13 @@ function serialize(components) {
     if (components.query) {
         urlBuilder.search = components.query;
     }
-    if (components.fragment) {
-        urlBuilder.hash = components.fragment;
+    if (components.fragment !== undefined) {
+        urlBuilder.hash = components.fragment === "" ? "#" : components.fragment;
     }
     let result = urlBuilder.toString();
-    if (!components.path && result.endsWith('/')) {
+    const scheme = components.scheme !== undefined ? components.scheme.toLowerCase() : undefined;
+    const httpLike = scheme === "http" || scheme === "https";
+    if (!httpLike && !components.path && result.endsWith('/')) {
         result = result.slice(0, -1);
     }
     if (buildResult.temporarySchemeAndHostUsed) {

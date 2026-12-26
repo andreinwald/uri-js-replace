@@ -14,10 +14,14 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
     for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.unescapeComponent = exports.escapeComponent = void 0;
 exports.equal = equal;
 exports.normalize = normalize;
 const Serialize_1 = require("./Serialize");
 const Parse_1 = require("./Parse");
+var encoding_1 = require("./encoding");
+Object.defineProperty(exports, "escapeComponent", { enumerable: true, get: function () { return encoding_1.escapeComponent; } });
+Object.defineProperty(exports, "unescapeComponent", { enumerable: true, get: function () { return encoding_1.unescapeComponent; } });
 __exportStar(require("./Resolve"), exports);
 __exportStar(require("./Serialize"), exports);
 __exportStar(require("./Parse"), exports);

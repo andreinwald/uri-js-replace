@@ -1,7 +1,7 @@
 import {serialize} from "./Serialize";
 import {parse} from "./Parse";
 
-
+export {escapeComponent, unescapeComponent} from "./encoding";
 export * from "./Resolve";
 export * from "./Serialize";
 export * from "./Parse";
@@ -49,6 +49,10 @@ export interface URIComponents {
     fragment?: string | undefined;
     reference?: string | undefined;
     error?: string | undefined;
+    to?: string[] | undefined;
+    subject?: string | undefined;
+    body?: string | undefined;
+    headers?: {[name: string]: string} | undefined;
 }
 
 export interface URIOptions {
