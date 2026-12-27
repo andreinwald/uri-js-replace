@@ -25,6 +25,8 @@
     "forceConsistentCasingInFileNames": true,
     "module": "commonjs",
     "target": "es2019",
+    "lib": ["ES2019", "DOM"],
+    "types": [],
     "outDir": "./dist"
   },
   "include": [
