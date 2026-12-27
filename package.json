@@ -14,10 +14,9 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "vitest"
+    "test": "vitest run"
   },
   "devDependencies": {
-    "@types/node": "^22.20.5",
     "typescript": "^5.9.3",
     "uri-js": "^4.4.1",
     "vite": "^7.3.7",

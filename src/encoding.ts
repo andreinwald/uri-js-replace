@@ -1,4 +1,3 @@
-import {TextDecoder, TextEncoder} from "util";
 import {URIOptions} from "./index";
 
 const utf8Encoder = new TextEncoder();

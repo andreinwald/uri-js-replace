@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseMailto = parseMailto;
 exports.serializeMailto = serializeMailto;
-const url_1 = require("url");
 const encoding_1 = require("./encoding");
 const PCT_ENCODED = /%[0-9A-Fa-f]{2}/g;
 const MAILTO_UNRESERVED = /^[A-Za-z0-9\-._~\xA0-\u200D\u2010-\u2029\u202F-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]$/u;
@@ -108,12 +107,20 @@ function asciiDomain(domain, components) {
     if (!isIdnaHostname(domain)) {
         return domain;
     }
-    const ascii = (0, url_1.domainToASCII)(domain);
+    const ascii = domainToASCII(domain);
     if (!ascii) {
         components.error = components.error || "Email address's domain name can not be converted to ASCII via punycode: " + domain;
         return domain;
     }
     return ascii;
+}
+function domainToASCII(domain) {
+    try {
+        return new URL("http://" + domain).hostname;
+    }
+    catch {
+        return "";
+    }
 }
 function isIdnaHostname(domain) {
     if (!/[.\u0080-\uFFFF]/.test(domain)) {

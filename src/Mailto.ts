@@ -1,4 +1,3 @@
-import {domainToASCII} from "url";
 import {URIComponents} from "./index";
 import {pctEncChar, unescapeComponent} from "./encoding";
 
@@ -120,6 +119,14 @@ function asciiDomain(domain: string, components: URIComponents): string {
         return domain;
     }
     return ascii;
+}
+
+function domainToASCII(domain: string): string {
+    try {
+        return new URL("http://" + domain).hostname;
+    } catch {
+        return "";
+    }
 }
 
 function isIdnaHostname(domain: string): boolean {

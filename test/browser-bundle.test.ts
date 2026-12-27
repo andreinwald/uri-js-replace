@@ -1,9 +1,8 @@
-import path from "node:path";
-import {fileURLToPath} from "node:url";
 import {build, type Rollup} from "vite";
 import {expect, test} from "vitest";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const rootUrl = new URL("../", import.meta.url);
+const root = filePath(rootUrl);
 const NODE_BUILTIN = /(?:^|\/)(?:node:)?(?:assert|buffer|child_process|crypto|events|fs|http|https|net|os|path|process|punycode|querystring|stream|string_decoder|url|util|zlib)(?:\/|$)/;
 
 test("library bundles for the browser without Node built-ins", async function () {
@@ -47,7 +46,7 @@ test("library bundles for the browser without Node built-ins", async function ()
                 minify: false,
                 sourcemap: false,
                 lib: {
-                    entry: path.join(root, "src/index.ts"),
+                    entry: filePath(new URL("src/index.ts", rootUrl)),
                     formats: ["es"],
                     fileName: "index",
                 },
@@ -81,3 +80,7 @@ test("library bundles for the browser without Node built-ins", async function ()
     expect(nodeImports, "Node built-in imports left in the bundle").toEqual([]);
     expect(code.length, "browser bundle should contain library code").toBeGreaterThan(0);
 });
+
+function filePath(url: URL): string {
+    return decodeURIComponent(url.pathname).replace(/\/$/, "");
+}

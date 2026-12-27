@@ -1,5 +1,4 @@
 import {URIComponents} from "./index";
-import {URLSearchParams} from "url";
 import {normalizeComponentEncoding, pctEncChar} from "./encoding";
 import {parseMailto} from "./Mailto";
 

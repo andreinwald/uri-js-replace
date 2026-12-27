@@ -1,12 +1,11 @@
-import path from "node:path";
-import {fileURLToPath} from "node:url";
 import ts from "typescript";
 import {expect, test} from "vitest";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const rootUrl = new URL("../", import.meta.url);
+const root = filePath(rootUrl);
 
 test("TypeScript checks the library as browser code", function () {
-    const configPath = path.join(root, "tsconfig.json");
+    const configPath = filePath(new URL("tsconfig.json", rootUrl));
     const configFile = ts.readConfigFile(configPath, ts.sys.readFile);
     expect(configFile.error, "tsconfig.json should be readable").toBeUndefined();
 
@@ -26,9 +25,17 @@ test("TypeScript checks the library as browser code", function () {
             return message;
         }
         const {line, character} = diagnostic.file.getLineAndCharacterOfPosition(diagnostic.start);
-        const file = path.relative(root, diagnostic.file.fileName);
+        const file = relativeToRoot(diagnostic.file.fileName);
         return `${file}:${line + 1}:${character + 1} ${message}`;
     });
 
     expect(diagnostics, "browser TypeScript errors").toEqual([]);
 });
+
+function filePath(url: URL): string {
+    return decodeURIComponent(url.pathname).replace(/\/$/, "");
+}
+
+function relativeToRoot(fileName: string): string {
+    return fileName.startsWith(root + "/") ? fileName.slice(root.length + 1) : fileName;
+}
