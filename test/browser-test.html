@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>uri-js-replace</title>
+</head>
+<body>
+  <h1>uri-js-replace</h1>
+  <p id="status"></p>
+  <table border="1" cellpadding="4" id="results"></table>
+  <script type="module">
+    import * as URI from "../src/index.ts";
+
+    const cases = [
+      ["parse", () => URI.parse("https://user:pass@example.com:8443/one/two?q=1#frag"), {path:"/one/two",fragment:"frag",host:"example.com",port:8443,query:"q=1",reference:"uri",scheme:"https",userinfo:"user:pass"}],
+      ["parse mailto", () => URI.parse("mailto:ada@example.com?subject=Hello&body=Hi"), {reference:"absolute",scheme:"mailto",to:["ada@example.com"],subject:"Hello",body:"Hi"}],
+      ["serialize", () => URI.serialize(URI.parse("https://café.com/path")), "https://xn--caf-dma.com/path"],
+      ["normalize", () => URI.normalize("https://café.com/path"), "https://xn--caf-dma.com/path"],
+      ["normalize ws", () => URI.normalize("ws://example.com:80/foo#hash"), "ws://example.com/foo"],
+      ["resolve", () => URI.resolve("uri://a/b/c/d;p?q", "../g"), "uri://a/b/g"],
+      ["resolveComponents", () => URI.resolveComponents({scheme:"http",host:"example.com",path:"/a"}, {path:"/a/./b/../c"}, {}, true).path, "/a/c"],
+      ["equal", () => URI.equal("http://example.com:80/a", "http://example.com/a"), true],
+      ["equal different paths", () => URI.equal("http://example.com/A", "http://example.com/a"), false],
+      ["escapeComponent", () => URI.escapeComponent("a b/c?d"), "a%20b%2Fc%3Fd"],
+      ["unescapeComponent", () => URI.unescapeComponent("a%20b%2Fc%3Fd"), "a b/c?d"],
+      ["mailto serialize", () => URI.serialize({scheme:"mailto", to:["ada@example.com"]}), "mailto:ada@example.com"],
+    ];
+
+    const table = document.getElementById("results");
+    table.innerHTML = "<tr><th>Function</th><th>Result</th><th></th></tr>";
+    let passed = 0;
+    for (const [name, run, expected] of cases) {
+      let actual, ok = false, text;
+      try {
+        actual = run();
+        ok = JSON.stringify(actual) === JSON.stringify(expected);
+        text = JSON.stringify(actual);
+      } catch (err) {
+        text = err.message || String(err);
+      }
+      if (ok) passed++;
+      table.innerHTML += "<tr><td>" + name + "</td><td>" + text + "</td><td>" + (ok ? "PASS" : "FAIL") + "</td></tr>";
+    }
+    document.getElementById("status").textContent = passed + " / " + cases.length + " passed";
+  </script>
+</body>
+</html>
